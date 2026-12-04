@@ -164,6 +164,12 @@ html <- '<!DOCTYPE html>
                background: var(--ink); border: 1px solid var(--ink);
                cursor: pointer; color: white; font-family: inherit; }
   #about-btn:hover { background: #3a3a3a; border-color: #3a3a3a; }
+  #data-btn { position: absolute; left: 36px; top: 18px;
+              font-size: 11px; font-weight: 600; letter-spacing: 0.6px;
+              text-transform: uppercase; padding: 7px 12px;
+              background: white; border: 1px solid var(--ink);
+              cursor: pointer; color: var(--ink); font-family: inherit; }
+  #data-btn:hover { background: #f1efe9; }
   /* About / methodology modal */
   #about-overlay { position: fixed; inset: 0; background: rgba(26,26,26,0.45);
                    display: none; z-index: 300;
@@ -188,6 +194,8 @@ html <- '<!DOCTYPE html>
   .about-card li { font-size: 13px; color: var(--body); line-height: 1.5;
                    margin: 3px 0; }
   .about-card b  { color: var(--ink); }
+  .about-card a  { color: var(--ink); }
+  .about-card .downloads li a { font-weight: 600; }
   #about-close { position: absolute; top: 12px; right: 16px; cursor: pointer;
                  color: #aaa; font-size: 22px; line-height: 1; border: none;
                  background: none; padding: 0; }
@@ -404,7 +412,7 @@ html <- '<!DOCTYPE html>
     header { padding: 14px 16px 0; }
     header h1 { font-size: 18px; }
     header .sub { font-size: 12px; }
-    #about-btn { position: static; display: inline-block; margin-top: 10px; }
+    #about-btn, #data-btn { position: static; display: inline-block; margin-top: 10px; }
     .layout { display: flex; flex-direction: column; align-items: stretch;
               justify-content: flex-start; padding: 10px 14px 12px;
               row-gap: 10px; }
@@ -434,6 +442,7 @@ html <- '<!DOCTYPE html>
   <h1>Digital Capabilities in the European Regions</h1>
   <p class="sub">A composite indicator of regional positioning across the digital stack</p>
   <button id="about-btn" type="button">Method &amp; info</button>
+  <button id="data-btn" type="button">Download data</button>
 </header>
 
 <div class="layout">
@@ -570,9 +579,41 @@ html <- '<!DOCTYPE html>
           problem, reversed. Country level, half weight.</li>
     </ul>
 
+    <h3 id="download">Download the data</h3>
+    <p>The final indicators shown in this explorer (data of 9 July 2026) can be
+       downloaded as CSV files (UTF-8) or as one Excel workbook. All scores are on
+       a [0,1] scale; empty cells mean there is no underlying data, zeros are
+       measured zeros.</p>
+    <ul class="downloads">
+      <li><a href="data/eu-regions_indicators.xlsx" download>Excel workbook</a>
+          &mdash; the four tables below as sheets, with the codebook.</li>
+      <li><a href="data/eu-regions_indicators_csv.zip" download>All CSV files</a>
+          (zip of the five CSV files below)</li>
+      <li><a href="data/eu-regions_region-averages.csv" download>Region averages</a>
+          &mdash; one row per region (244): typology and the cross-layer averages
+          of current capability, potential capability and untapped potential.</li>
+      <li><a href="data/eu-regions_by-layer.csv" download>By layer</a>
+          &mdash; one row per region and layer (976): current capability,
+          potential capability and untapped potential.</li>
+      <li><a href="data/eu-regions_current-components.csv" download>Current capability components</a>
+          &mdash; the employment, patenting and high-growth-firm indicators, by
+          region and layer.</li>
+      <li><a href="data/eu-regions_potential-components.csv" download>Potential capability components</a>
+          &mdash; the relatedness, talent, critical-raw-material, electricity-price
+          and access-to-finance indicators, by region and layer.</li>
+      <li><a href="data/eu-regions_codebook.csv" download>Codebook</a>
+          &mdash; a description of every column.</li>
+    </ul>
+    <p>Please cite as: Gernone, F. (2026). <i>Mapping Digital Capabilities in the
+       European Regions: A composite indicator of regional positioning across the
+       digital stack</i>. Study for the European Commission, DG Regional and Urban
+       Policy.</p>
+
     <p style="margin-top:18px; border-top: 1px solid var(--rule); padding-top: 12px;">
-       &copy; Fausto Gernone for DG Regio of the European Commission. All rights
-       reserved. For access to the underlying data or questions about the project,
+       &copy; European Union, 2026. Produced by Fausto Gernone under a contract
+       with the European Commission (DG Regional and Urban Policy). The opinions
+       expressed are those of the author only and do not represent the European
+       Commission&rsquo;s official position. For questions about the project,
        please contact the author.</p>
     </div>
   </div>
@@ -582,11 +623,13 @@ html <- '<!DOCTYPE html>
   <div>Data sources: Eurostat Structural Business Statistics; OECD REGPAT; Orbis (Bureau van Dijk);
        ETER; JRC critical raw material deposits; Eurostat industrial electricity prices;
        EC/ECB SAFE survey. &nbsp;<button class="linklike" id="about-link" type="button">About
-       this tool &amp; methodology</button></div>
-  <div style="margin-top:6px; color: var(--ink); font-weight: 600;">&copy; Fausto Gernone
-       for European Commission&rsquo;s DG Regio.</div>
-  <div style="margin-top:3px;">All rights reserved. For access to the underlying data or
-       questions about the project, please contact the author.</div>
+       this tool &amp; methodology</button> &middot;
+       <button class="linklike" id="data-link" type="button">Download the data (CSV, Excel)</button></div>
+  <div style="margin-top:6px; color: var(--ink); font-weight: 600;">&copy; European Union, 2026.
+       Produced by Fausto Gernone under a contract with the European Commission&rsquo;s DG Regio.</div>
+  <div style="margin-top:3px;">The opinions expressed are those of the author only and do not
+       represent the European Commission&rsquo;s official position. For questions about the
+       project, please contact the author.</div>
 </footer>
 
 <script>
@@ -1317,19 +1360,26 @@ document.addEventListener("keydown", (e) => {
 /* -----------------------------------------------------------------------
  * About / methodology modal
  * --------------------------------------------------------------------- */
-function openAbout()  {
+function openAbout(sectionId)  {
   document.getElementById("about-overlay").classList.add("open");
   const sc = document.querySelector(".about-scroll");
-  if (sc) sc.scrollTop = 0;          // always reopen at the top
+  // Reopen at the top, or at a section when one is named (e.g. "download").
+  // Listeners pass the click event, which is not a string, so it opens at the top.
+  const target = (typeof sectionId === "string") ? document.getElementById(sectionId) : null;
+  if (sc) sc.scrollTop = target ? Math.max(0, target.offsetTop - sc.offsetTop - 12) : 0;
 }
+const openDownloads = () => openAbout("download");
 function closeAbout() { document.getElementById("about-overlay").classList.remove("open"); }
 document.getElementById("about-btn").addEventListener("click", openAbout);
 document.getElementById("about-link").addEventListener("click", openAbout);
+document.getElementById("data-btn").addEventListener("click", openDownloads);
+document.getElementById("data-link").addEventListener("click", openDownloads);
 document.getElementById("about-close").addEventListener("click", closeAbout);
 document.getElementById("about-overlay").addEventListener("click", (e) => {
   if (e.target === document.getElementById("about-overlay")) closeAbout();
 });
-if ((location.hash || "") === "#about") openAbout();   // deep link
+if ((location.hash || "") === "#about") openAbout();   // deep links
+if ((location.hash || "") === "#download") openDownloads();
 
 /* -----------------------------------------------------------------------
  * Region search (region name, country name or NUTS code, autocomplete)
