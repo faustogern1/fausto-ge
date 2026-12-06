@@ -488,12 +488,6 @@ html <- '<!DOCTYPE html>
     <button id="about-close" aria-label="Close">&times;</button>
     <div class="about-scroll">
     <h2 id="about-title">About this tool</h2>
-    <p class="about-sub">Digital Capabilities in the European Regions &mdash; data and methodology in brief</p>
-
-    <p>Digital industrial policy can have the side effect of exacerbating regional
-       inequalities and leaving some areas behind. For this reason, it is important
-       to design policies that are place-aware and aim to share the benefits of
-       growth as widely as possible.</p>
     <p>This explorer visualises the data produced for
        <i>Mapping Digital Capabilities in the European Regions: A composite
        indicator of regional positioning across the digital stack</i>, a project
@@ -603,9 +597,7 @@ html <- '<!DOCTYPE html>
 </div>
 
 <footer>
-  <div>Data sources: Eurostat Structural Business Statistics; OECD REGPAT; Orbis (Bureau van Dijk);
-       ETER; JRC critical raw material deposits; Eurostat industrial electricity prices;
-       EC/ECB SAFE survey. &nbsp;<button class="linklike" id="about-link" type="button">About
+  <div><button class="linklike" id="about-link" type="button">About
        this tool &amp; methodology</button> &middot;
        <button class="linklike" id="data-link" type="button">Download the data (CSV)</button></div>
   <div style="margin-top:6px; color: var(--ink); font-weight: 600;">&copy; European Union, 2026.
