@@ -524,9 +524,8 @@ html <- '<!DOCTYPE html>
           activity: relatedness of the existing industrial mix, talent pipelines,
           energy costs, material deposits and access to finance.</li>
       <li><b>Untapped potential</b> &mdash; the conversion gap: potential minus
-          current, min&ndash;max normalised to [0,1] across all region&ndash;layer
-          pairs. High values flag regions whose conditions outpace their observed
-          activity.</li>
+          current, min&ndash;max normalised to [0,1]. High values flag regions whose
+          conditions outpace their observed activity.</li>
     </ul>
 
     <h3>The regional typology</h3>
@@ -551,9 +550,7 @@ html <- '<!DOCTYPE html>
           (raw materials) &mdash; with access to finance entering every layer at
           half weight.</li>
       <li><b>Untapped potential</b> = potential &minus; current, min&ndash;max
-          normalised to [0,1] across all region&ndash;layer pairs: 0 marks the
-          largest shortfall of potential below current, 1 the largest excess, and
-          potential equals current at about 0.35.</li>
+          normalised to [0,1].</li>
     </ul>
     <p>Averages are computed on available components: missing indicators are
        dropped rather than treated as zeros. Cross-layer averages are the mean over
@@ -585,19 +582,10 @@ html <- '<!DOCTYPE html>
 
     <h3 id="download">Download the data</h3>
     <p>The final indicators shown in this explorer (data of 9 July 2026) can be
-       downloaded as CSV files (UTF-8). All scores are on a [0,1] scale; empty
-       cells mean there is no underlying data, zeros are measured zeros.</p>
+       downloaded as CSV files (UTF-8).</p>
     <ul class="downloads">
       <li><a href="data/eu-regions_indicators_csv.zip" download>All CSV files</a>
-          (zip of three files):
-        <ul>
-          <li>region averages: one row per region (244), with the typology and the
-              cross-layer averages of current capability, potential capability and
-              untapped potential;</li>
-          <li>by layer: one row per region and layer (976), with current capability,
-              potential capability and untapped potential;</li>
-          <li>a readme describing every column.</li>
-        </ul></li>
+          (zip of three files)</li>
     </ul>
     <p>Please cite as: Gernone, F. (2026). <i>Mapping Digital Capabilities in the
        European Regions: A composite indicator of regional positioning across the
